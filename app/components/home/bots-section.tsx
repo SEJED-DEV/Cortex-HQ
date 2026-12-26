@@ -73,7 +73,7 @@ export function BotsSection() {
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-white/60"><Code2 className="h-4 w-4" /></div>
           <div>
             <h3 className="text-sm font-semibold text-white">Cortex ModMail <span className="ml-2 text-[10px] font-medium uppercase tracking-[0.12em] text-white/35">Discontinued</span></h3>
-            <p className="mt-1 max-w-2xl text-xs leading-6 text-white/40">An archived, single-server legacy project. It is no longer maintained and is not presented as an active multi-server product.</p>
+            <p className="mt-1 max-w-2xl text-xs leading-6 text-white/40">The bot service has been shut down. The published single-server legacy version is archived, but support remains available for that release.</p>
           </div>
         </div>
         <Link href="https://github.com/SEJED-DEV/Discord-ModMail-Bot" target="_blank" className="inline-flex shrink-0 items-center gap-2 text-xs text-white/65 transition-colors hover:text-white">View source <ArrowUpRight className="h-3.5 w-3.5" /></Link>
