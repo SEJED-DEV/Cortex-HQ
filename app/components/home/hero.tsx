@@ -1,145 +1,46 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ChevronDown, Sparkles, Zap, Shield } from "lucide-react";
-import { Button, Container } from "@/app/components/ui";
-import { FloatingParticles } from "@/app/components/ui/floating-particles";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-
-const stagger = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.15, delayChildren: 0.2 } },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 40, filter: "blur(10px)" },
-  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as const } },
-};
-
-const scaleIn = {
-  hidden: { opacity: 0, scale: 0.8 },
-  show: { opacity: 1, scale: 1, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const } },
-};
-
-const stats = [
-  { value: "14,203", label: "servers", icon: Shield },
-  { value: "12,692", label: "members", icon: Sparkles },
-  { value: "50+", label: "features", icon: Zap },
-];
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { Container } from "@/app/components/ui";
 
 export function Hero() {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const blobY = useTransform(scrollYProgress, [0, 1], [0, 150]);
-  const blobScale = useTransform(scrollYProgress, [0, 1], [1, 1.3]);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, 80]);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-
   return (
-    <section ref={ref} className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Floating particles */}
-      <FloatingParticles count={25} />
+    <section className="relative flex min-h-[92svh] items-center overflow-hidden pt-24">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute left-1/2 top-[12%] h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-white/[0.055] blur-[150px]" />
+        <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[var(--color-bg)] to-transparent" />
+        <div className="absolute inset-0 opacity-[0.035]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px)", backgroundSize: "72px 72px", maskImage: "linear-gradient(to bottom, black, transparent 85%)" }} />
+      </div>
 
-      {/* Animated aurora blobs with parallax */}
-      <motion.div style={{ y: blobY, scale: blobScale }} className="pointer-events-none absolute inset-0">
-        <div className="absolute top-[-20%] left-[-10%] h-[700px] w-[700px] rounded-full bg-aurora-purple/[0.2] blur-[140px] animate-drift-1" />
-        <div className="absolute bottom-[-15%] right-[-8%] h-[600px] w-[600px] rounded-full bg-aurora-violet/[0.15] blur-[130px] animate-drift-2" />
-        <div className="absolute top-[30%] right-[15%] h-[450px] w-[450px] rounded-full bg-aurora-blue/[0.12] blur-[120px] animate-drift-3 animate-aurora-pulse" />
-      </motion.div>
+      <Container className="relative z-10 w-full py-24 md:py-32">
+        <motion.div initial={{ opacity: 0, y: 24, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.9, ease: [0.2, 0.75, 0.25, 1] }} className="mx-auto max-w-5xl text-center">
+          <div className="mx-auto mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.045] px-4 py-2 text-[11px] font-medium tracking-[0.12em] text-white/55 backdrop-blur-xl">
+            <span className="h-1.5 w-1.5 rounded-full bg-white/80" />
+            A connected ecosystem by Cortex HQ
+          </div>
+          <h1 className="text-balance text-5xl font-semibold leading-[0.98] tracking-[-0.065em] text-white sm:text-7xl lg:text-[6.6rem]">
+            Build better
+            <span className="block text-white/45">communities.</span>
+          </h1>
+          <p className="mx-auto mt-8 max-w-xl text-base leading-8 text-white/50 sm:text-lg">
+            Thoughtful Discord tools and digital infrastructure, designed to make running your community feel effortless.
+          </p>
+          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Link href="/#bots" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-black transition-transform hover:scale-[1.03]">
+              Explore the ecosystem <ArrowUpRight className="h-4 w-4" />
+            </Link>
+            <Link href="/discord" className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.035] px-6 text-sm font-medium text-white/80 backdrop-blur-xl transition-colors hover:bg-white/[0.09]">
+              Join our Discord
+            </Link>
+          </div>
+        </motion.div>
 
-      {/* Grid pattern overlay */}
-      <div className="pointer-events-none absolute inset-0 opacity-[0.03]" style={{
-        backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-        backgroundSize: "60px 60px",
-      }} />
-
-      {/* Radial vignette */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,var(--color-bg)_70%)]" />
-
-      <motion.div style={{ y: textY, opacity: textOpacity }} className="relative z-10 w-full">
-        <Container className="py-32 md:py-44">
-          <motion.div variants={stagger} initial="hidden" animate="show" className="max-w-3xl">
-            {/* Status pill */}
-            <motion.div variants={scaleIn} className="mb-10 inline-flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.04] px-4 py-2 backdrop-blur-sm">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-              </span>
-              <span className="text-xs font-medium text-white/70">All systems operational</span>
-            </motion.div>
-
-            {/* Headline with animated gradient */}
-            <motion.h1 variants={fadeUp} className="text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-[5.5rem] leading-[1.05]">
-              Infrastructure for{" "}
-              <span className="inline-block bg-gradient-to-r from-aurora-purple via-aurora-violet to-aurora-blue bg-clip-text text-transparent animate-gradient-shift bg-[length:200%_200%]">
-                modern Discord
-              </span>{" "}
-              communities
-            </motion.h1>
-
-            <motion.p variants={fadeUp} className="mt-7 max-w-lg text-lg text-[var(--color-muted)] leading-relaxed">
-              Powerful bots, open-source tools, and reliable infrastructure
-              to build and grow your Discord community.
-            </motion.p>
-
-            <motion.div variants={fadeUp} className="mt-11 flex flex-col items-start gap-4 sm:flex-row">
-              <Link href="/#bots">
-                <Button size="lg" className="group relative overflow-hidden">
-                  <span className="relative z-10 flex items-center gap-2">
-                    Get Started
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                  <div className="absolute inset-0 bg-gradient-to-r from-aurora-purple to-aurora-violet opacity-0 transition-opacity group-hover:opacity-100" />
-                </Button>
-              </Link>
-              <Link href="/support">
-                <Button variant="secondary" size="lg">
-                  Get Support
-                </Button>
-              </Link>
-            </motion.div>
-
-            {/* Animated stat counters */}
-            <motion.div variants={fadeUp} className="mt-20 flex items-center gap-8 text-sm text-[var(--color-muted)]">
-              {stats.map((stat, i) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.8 + i * 0.15, duration: 0.6, ease: [0.16, 1, 0.3, 1] as const }}
-                  className="flex items-center gap-3"
-                >
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/[0.04] border border-white/[0.06]">
-                    <stat.icon className="h-4 w-4 text-white/40" />
-                  </div>
-                  <div>
-                    <span className="font-mono text-lg font-bold text-white">{stat.value}</span>{" "}
-                    <span className="text-xs">{stat.label}</span>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </motion.div>
-
-          {/* Scroll indicator */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.5, duration: 1 }}
-            className="absolute bottom-10 left-1/2 -translate-x-1/2"
-          >
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              className="flex flex-col items-center gap-2"
-            >
-              <span className="text-[10px] uppercase tracking-[0.2em] text-white/20">Scroll</span>
-              <ChevronDown className="h-4 w-4 text-white/20" />
-            </motion.div>
-          </motion.div>
-        </Container>
-      </motion.div>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1, duration: 1 }} className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-white/30 md:flex">
+          <ArrowDown className="h-3.5 w-3.5" /> Scroll to explore
+        </motion.div>
+      </Container>
     </section>
   );
 }
