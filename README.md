@@ -67,5 +67,5 @@ npm run check
 
 - Bot-specific legal pages remain linked to their existing destinations.
 - QuranBot privacy and terms pages are hosted on the QuranBot website.
-- Cortex ModMail is discontinued and listed as an archived, single-server project.
+- Cortex ModMail's service has been shut down. Its published single-server legacy version is archived, but support remains available for that release.
 - Live status values must come from a real monitoring source; do not add placeholder uptime or service-health claims.
