@@ -52,7 +52,7 @@ Only `id`, `name`, and `role` are required. The website proxies this source thro
 npm run dev
 npm run build
 npm run start
-npm run lint
+npm run check
 ```
 
 ## Important routes
