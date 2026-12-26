@@ -22,7 +22,7 @@ const channels = [
     description: "Found something broken? Report it with reproduction steps in #bug-reports.",
     color: "text-red-400",
     hoverColor: "group-hover:text-red-300",
-    href: "https://discord.gg/JSYjs6kfjk",
+    href: "/discord",
   },
   {
     icon: Lightbulb,
@@ -30,7 +30,7 @@ const channels = [
     description: "Have an idea? Drop it in #suggestions — we read every single one.",
     color: "text-amber-400",
     hoverColor: "group-hover:text-amber-300",
-    href: "https://discord.gg/JSYjs6kfjk",
+    href: "/discord",
   },
   {
     icon: BookOpen,
@@ -43,10 +43,10 @@ const channels = [
   {
     icon: Users,
     title: "Community",
-    description: "Chat with 12,000+ members. Share setups, get tips, and hang out.",
+    description: "Meet the community, share setups, get tips, and hang out.",
     color: "text-aurora-blue",
     hoverColor: "group-hover:text-blue-300",
-    href: "https://discord.gg/JSYjs6kfjk",
+    href: "/discord",
   },
 ];
 
@@ -65,7 +65,7 @@ const faqs = [
   },
   {
     q: "What if I need help?",
-    a: "Join our Discord server (discord.gg/JSYjs6kfjk) and ask in the #support channel. Our team and community are active and ready to help.",
+    a: "Join our Discord server through the invite link and ask in the #support channel. Our team and community are active and ready to help.",
   },
 ];
 
@@ -155,7 +155,7 @@ export default function SupportPage() {
                 <p className="mb-6 text-sm text-[var(--color-muted)]">
                   Fastest way to get help. Join thousands of other server owners.
                 </p>
-                <a href="https://discord.gg/JSYjs6kfjk" target="_blank" rel="noopener noreferrer">
+                <a href="/discord" target="_blank" rel="noopener noreferrer">
                   <Button size="lg" className="bg-[#5865F2] hover:bg-[#4752C4] text-white border-0 w-full cursor-pointer">
                     Join Discord Server
                     <ExternalLink className="h-4 w-4" />
