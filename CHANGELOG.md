@@ -4,6 +4,12 @@ All notable changes to Cortex HQ are documented here.
 
 ## Unreleased
 
+### Added
+- Added a global Cortex-styled custom context menu with navigation and link actions, while preserving native context menus in editable fields.
+- Added dedicated SEO metadata for the homepage, dashboard, team, support, status, privacy, terms, Discord landing page, and not-found page.
+- Added the Cortex HQ Discord banner to `public/og/discord.png` and configured a large Open Graph/Twitter preview for `/discord`.
+- Replaced the `/discord` HTTP redirect with a metadata-capable landing page that forwards visitors to the official invite.
+
 ### Changed
 - Fixed the dashboard prerender failure caused by calling Framer Motion client components from a Server Component.
 - Began the monochrome, Apple-inspired website rebuild.
