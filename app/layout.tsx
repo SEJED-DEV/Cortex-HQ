@@ -15,11 +15,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://cortexhq.net"),
   title: {
     default: "Cortex HQ",
     template: "%s | Cortex HQ",
   },
-  description: "Infrastructure for modern Discord communities.",
+  description: "Thoughtful Discord tools and digital infrastructure for modern communities.",
   openGraph: {
     title: "Cortex HQ",
     description: "Infrastructure for modern Discord communities.",
