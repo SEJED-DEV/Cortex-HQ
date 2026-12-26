@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Bot, ChartNoAxesCombined, MessageSquare, Settings2, ShieldCheck, Users } from "lucide-react";
 import { Section, SectionDescription, SectionHeader, SectionLabel, SectionTitle } from "@/app/components/shared/section";
