@@ -2,22 +2,17 @@ import type { Metadata } from "next";
 import { DiscordRedirect } from "@/app/components/layout/discord-redirect";
 
 export const metadata: Metadata = {
-  title: "Join the Discord Community",
-  description: "Join the official Cortex HQ Discord community for support, announcements, product updates, and community discussions.",
-  alternates: { canonical: "/discord" },
+  title: "Join the CortexHQ Discord Community",
+  description: "Join the official CortexHQ Discord community for product support, announcements, updates, and community discussions.",
+  robots: { index: false, follow: true },
   openGraph: {
-    title: "Join the Cortex HQ Discord Community",
-    description: "Support, announcements, product updates, and community discussions — all in the official Cortex HQ Discord.",
+    title: "Join the CortexHQ Discord Community",
+    description: "Support, announcements, product updates, and community discussions in the official CortexHQ Discord.",
     url: "/discord",
     type: "website",
-    images: [{ url: "/og/discord.png", width: 1982, height: 793, alt: "Cortex HQ Discord banner" }],
+    images: [{ url: "/og/discord.png", width: 1982, height: 793, alt: "CortexHQ Discord community banner" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Join the Cortex HQ Discord Community",
-    description: "Join the official Cortex HQ Discord for support and updates.",
-    images: ["/og/discord.png"],
-  },
+  twitter: { card: "summary_large_image", title: "Join the CortexHQ Discord Community", description: "Join the official CortexHQ Discord for support and product updates.", images: ["/og/discord.png"] },
 };
 
 export default function DiscordPage() {

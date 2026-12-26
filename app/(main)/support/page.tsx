@@ -27,7 +27,7 @@ const channels = [
   {
     icon: Lightbulb,
     title: "Feature Requests",
-    description: "Have an idea? Drop it in #suggestions — we read every single one.",
+    description: "Have an idea? Share it with the team through the official Discord community.",
     color: "text-white/65",
     hoverColor: "group-hover:text-white",
     href: "/discord",
@@ -35,7 +35,7 @@ const channels = [
   {
     icon: BookOpen,
     title: "Documentation",
-    description: "Read the docs for setup guides, commands, and configuration tutorials.",
+    description: "Open the dashboard for product setup and the configuration options available to your server.",
     color: "text-white/65",
     hoverColor: "group-hover:text-white",
     href: "https://dashboard.cortexhq.net",
@@ -53,19 +53,19 @@ const channels = [
 const faqs = [
   {
     q: "How do I add Cortex Bot to my server?",
-    a: 'Click "Add to Discord" on our bots page, select your server, and authorize the permissions. The bot will join instantly and you can configure it from the dashboard.',
+    a: 'Open the Cortex Bot product page, choose Add to Discord, select a server where you can manage integrations, and review the requested permissions before authorizing.',
   },
   {
     q: "Is Cortex HQ really free?",
-    a: "Yes — all our bots and tools are completely free and open source. No hidden fees, no premium tiers. Just invite and use.",
+    a: "Availability, licensing, and feature access can differ by product. Check the relevant product website and published terms for current details.",
   },
   {
     q: "How do I configure the bot?",
-    a: "Visit dashboard.cortexhq.net, log in with Discord, and select your server. You can configure moderation, music, economy, and all other features from there.",
+    a: "Visit dashboard.cortexhq.net, sign in with Discord, and select your server. The dashboard shows the configuration options available for your connected products.",
   },
   {
     q: "What if I need help?",
-    a: "Join our Discord server through the invite link and ask in the #support channel. Our team and community are active and ready to help.",
+    a: "Join the official CortexHQ Discord through the invite link and describe the issue in the support channel. Include the product name and relevant steps so the team can understand the problem.",
   },
 ];
 
@@ -153,7 +153,7 @@ export default function SupportPage() {
                   <h2 className="text-xl font-semibold text-white">Discord Server</h2>
                 </div>
                 <p className="mb-6 text-sm text-[var(--color-muted)]">
-                  Fastest way to get help. Join thousands of other server owners.
+                  Get product assistance and connect with other members of the CortexHQ community.
                 </p>
                 <a href="/discord" target="_blank" rel="noopener noreferrer">
                   <Button size="lg" className="bg-white hover:bg-white/85 text-black border-0 w-full cursor-pointer">

@@ -1,15 +1,19 @@
 import type { MetadataRoute } from "next";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://cortexhq.net";
+const siteUrl = "https://cortexhq.net";
 
-  return [
-    { url: baseUrl, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
-    { url: `${baseUrl}/status`, lastModified: new Date(), changeFrequency: "daily", priority: 0.6 },
-    { url: `${baseUrl}/team`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
-    { url: `${baseUrl}/dashboard`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
-    { url: `${baseUrl}/privacy`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
-    { url: `${baseUrl}/terms`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
-    { url: `${baseUrl}/support`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
+export default function sitemap(): MetadataRoute.Sitemap {
+  const pages = [
+    { path: "/", priority: 1, changeFrequency: "weekly" as const },
+    { path: "/dashboard", priority: 0.8, changeFrequency: "monthly" as const },
+    { path: "/products/cortex-bot", priority: 0.9, changeFrequency: "monthly" as const },
+    { path: "/products/quranbot", priority: 0.9, changeFrequency: "monthly" as const },
+    { path: "/team", priority: 0.5, changeFrequency: "monthly" as const },
+    { path: "/support", priority: 0.7, changeFrequency: "monthly" as const },
   ];
+  return pages.map((page) => ({
+    url: new URL(page.path, siteUrl).toString(),
+    changeFrequency: page.changeFrequency,
+    priority: page.priority,
+  }));
 }

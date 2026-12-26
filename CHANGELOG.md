@@ -5,6 +5,20 @@ All notable changes to Cortex HQ are documented here.
 ## Unreleased
 
 ### Added
+- Added dedicated Cortex Bot and QuranBot product landing pages with SoftwareApplication and FAQ structured data.
+- Added route-specific Open Graph and X/Twitter preview images generated at 1200 × 630 for the homepage, product pages, dashboard, team, support, status, and error pages.
+- Added Organization and WebSite structured data, a compact Cortex brand mark, and the supplied homepage and error banners.
+- Expanded the XML sitemap to include canonical product and marketing pages, and excluded redirect-only, placeholder, and noindex routes.
+- Added a root error boundary with the supplied CortexHQ error banner.
+- Added SEO setup and Search Console submission instructions to the project README.
+
+### Changed
+- Strengthened homepage and product copy around the current Cortex Bot and QuranBot feature sets.
+- Corrected unsupported support-page claims about product pricing, open-source status, and feature availability.
+- Marked the Discord redirect and service-status placeholder as noindex.
+- Updated site-wide metadata, crawler directives, social previews, and the favicon.
+
+### Added
 - Added a global Cortex-styled custom context menu with navigation and link actions, while preserving native context menus in editable fields.
 - Added dedicated SEO metadata for the homepage, dashboard, team, support, status, privacy, terms, Discord landing page, and not-found page.
 - Added the Cortex HQ Discord banner to `public/og/discord.png` and configured a large Open Graph/Twitter preview for `/discord`.
