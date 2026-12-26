@@ -6,7 +6,7 @@ All notable changes to Cortex HQ are documented here.
 
 ### Changed
 - Began the monochrome, Apple-inspired website rebuild.
-- Replaced the homepage hero, navigation, footer, bot directory, about section, and projects section.
+- Replaced the homepage hero, navigation, footer, bot directory, about section, projects section, dashboard landing page, and not-found page.
 - Removed fabricated bot usage metrics, project statistics, and service uptime claims.
 - Reworked the team directory to use a configurable HTTPS API integration point.
 - Replaced the static status dashboard with a clear placeholder until real monitoring is connected.
