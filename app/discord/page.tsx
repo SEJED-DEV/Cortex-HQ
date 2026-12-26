@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     description: "Support, announcements, product updates, and community discussions — all in the official Cortex HQ Discord.",
     url: "/discord",
     type: "website",
-    images: [{ url: "/og/discord.png", width: 1023, height: 793, alt: "Cortex HQ Discord banner" }],
+    images: [{ url: "/og/discord.png", width: 1982, height: 793, alt: "Cortex HQ Discord banner" }],
   },
   twitter: {
     card: "summary_large_image",
