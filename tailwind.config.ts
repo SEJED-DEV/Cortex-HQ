@@ -33,9 +33,9 @@ const config: Config = {
           950: "#5a5a63",
         },
         aurora: {
-          purple: "#6d28d9",
-          violet: "#a855f7",
-          blue: "#2563eb",
+          purple: "#a3a3a3",
+          violet: "#ffffff",
+          blue: "#737373",
         },
       },
       fontFamily: {
@@ -116,8 +116,8 @@ const config: Config = {
           "50%": { transform: "translateY(-10px)" },
         },
         "glow-pulse": {
-          "0%, 100%": { boxShadow: "0 0 20px -5px rgba(168, 85, 247, 0.2)" },
-          "50%": { boxShadow: "0 0 40px -5px rgba(168, 85, 247, 0.4)" },
+          "0%, 100%": { boxShadow: "0 0 20px -5px rgba(255, 255, 255, 0.08)" },
+          "50%": { boxShadow: "0 0 40px -5px rgba(255, 255, 255, 0.16)" },
         },
         "border-glow": {
           "0%, 100%": { borderColor: "rgba(168, 85, 247, 0.2)" },
