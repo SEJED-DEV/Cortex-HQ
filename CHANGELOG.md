@@ -15,7 +15,7 @@ All notable changes to Cortex HQ are documented here.
 ### Added
 - Added `/discord` redirect to the official invite: `https://discord.gg/tzejFdV96j`.
 - Added project setup documentation and environment variable reference.
-- Added an archived Cortex ModMail listing with its source repository and single-server limitation.
+- Added Cortex ModMail as a discontinued bot: its service is shut down, while support remains available for the published single-server legacy version.
 - Added a GitHub Actions workflow for TypeScript checks and production builds.
 
 ### Removed
