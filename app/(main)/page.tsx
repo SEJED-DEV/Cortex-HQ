@@ -13,9 +13,9 @@ export const metadata: Metadata = {
     title: "CortexHQ | Discord Bots & Community Tools",
     description: "Discover Cortex Bot, QuranBot and practical tools built for Discord communities.",
     url: "/",
-    images: [{ url: "/brand/cortexhq-main-banner.jpg", width: 1600, height: 800, alt: "CortexHQ ecosystem — build, connect, innovate" }],
+    images: [{ url: "/brand/cortexhq-main-banner.png", width: 1600, height: 800, alt: "CortexHQ ecosystem — build, connect, innovate" }],
   },
-  twitter: { card: "summary_large_image", title: "CortexHQ | Discord Bots & Community Tools", description: "Discover Cortex Bot, QuranBot and practical tools built for Discord communities.", images: ["/brand/cortexhq-main-banner.jpg"] },
+  twitter: { card: "summary_large_image", title: "CortexHQ | Discord Bots & Community Tools", description: "Discover Cortex Bot, QuranBot and practical tools built for Discord communities.", images: ["/brand/cortexhq-main-banner.png"] },
 };
 
 export default function HomePage() {

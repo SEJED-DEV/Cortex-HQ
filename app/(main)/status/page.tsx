@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     url: "/status",
     images: [{ url: "/og/status", width: 1200, height: 630, alt: "CortexHQ service status" }],
   },
+  twitter: { card: "summary_large_image", title: "CortexHQ Service Status", description: "Service status information for CortexHQ products.", images: ["/og/status"] },
 };
 
 export default function StatusPage() {

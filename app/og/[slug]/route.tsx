@@ -4,6 +4,9 @@ export const runtime = "edge";
 export const revalidate = 86400;
 
 const pages: Record<string, { eyebrow: string; title: string; description: string }> = {
+  discord: { eyebrow: "THE CORTEXHQ COMMUNITY", title: "Join the conversation.", description: "Product support, announcements and community updates from CortexHQ." },
+  privacy: { eyebrow: "CORTEXHQ POLICIES", title: "Your privacy matters.", description: "Read how CortexHQ handles information and protects your data." },
+  terms: { eyebrow: "CORTEXHQ POLICIES", title: "Terms of service.", description: "The terms that apply when using CortexHQ websites and services." },
   home: { eyebrow: "THE CORTEXHQ ECOSYSTEM", title: "Better tools for thriving communities.", description: "Discord bots, community tools and practical digital services." },
   dashboard: { eyebrow: "CORTEXHQ CONTROL CENTER", title: "Manage your community tools.", description: "A central workspace for connected Cortex products and server settings." },
   team: { eyebrow: "THE PEOPLE BEHIND CORTEXHQ", title: "Meet the team.", description: "The people building and maintaining the CortexHQ ecosystem." },
@@ -20,7 +23,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   return new ImageResponse(
     <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "66px 76px", color: "#fff", background: "radial-gradient(circle at 78% 18%, rgba(255,255,255,.13), transparent 34%), linear-gradient(135deg, #151515 0%, #050505 58%, #101010 100%)", fontFamily: "Arial, sans-serif" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-        <div style={{ width: 46, height: 46, border: "1px solid rgba(255,255,255,.35)", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 25, fontWeight: 700 }}>C</div>
+        <img src="https://cortexhq.net/assets/cortexhq-og-logo.png" width="58" height="58" style={{ objectFit: "contain", borderRadius: 14 }} />
         <div style={{ fontSize: 25, fontWeight: 700, letterSpacing: 4 }}>CORTEXHQ</div>
       </div>
       <div style={{ display: "flex", flexDirection: "column", maxWidth: 990 }}>

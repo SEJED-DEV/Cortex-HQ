@@ -4,6 +4,13 @@ All notable changes to Cortex HQ are documented here.
 
 ## Unreleased
 
+### Changed
+- Replaced generic homepage social preview artwork with the supplied CortexHQ main banner.
+- Added the supplied Discord banner at the exact Open Graph image URL used by the Discord landing route.
+- Updated generated page-specific social preview cards to use the official CortexHQ logo.
+- Added dedicated Open Graph and X/Twitter metadata for privacy and terms pages, and completed status-page social metadata.
+- Added the supplied main and error banner PNGs and a compact official logo asset for social previews.
+
 ### Added
 - Added dedicated Cortex Bot and QuranBot product landing pages with SoftwareApplication and FAQ structured data.
 - Added route-specific Open Graph and X/Twitter preview images generated at 1200 × 630 for the homepage, product pages, dashboard, team, support, status, and error pages.

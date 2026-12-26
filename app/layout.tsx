@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     type: "website", siteName: "CortexHQ", locale: "en_US",
     title: "CortexHQ | Discord Bots, Community Tools & QuranBot",
     description: siteDescription, url: "https://cortexhq.net",
-    images: [{ url: "/brand/cortexhq-main-banner.jpg", width: 1600, height: 800, alt: "CortexHQ — build, connect, innovate" }],
+    images: [{ url: "/brand/cortexhq-main-banner.png", width: 1600, height: 800, alt: "CortexHQ — build, connect, innovate" }],
   },
-  twitter: { card: "summary_large_image", title: "CortexHQ | Discord Bots & Community Tools", description: siteDescription, images: ["/brand/cortexhq-main-banner.jpg"] },
+  twitter: { card: "summary_large_image", title: "CortexHQ | Discord Bots & Community Tools", description: siteDescription, images: ["/brand/cortexhq-main-banner.png"] },
   icons: { icon: "/assets/cortex-logo.png", shortcut: "/assets/cortex-logo.png", apple: "/assets/cortex-logo.png" },
 };
 
