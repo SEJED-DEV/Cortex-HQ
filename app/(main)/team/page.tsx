@@ -4,7 +4,10 @@ import { TeamGrid } from "@/app/components/team/team-grid";
 
 export const metadata: Metadata = {
   title: "Team",
-  description: "Meet the people behind Cortex HQ.",
+  description: "Meet the people building and maintaining Cortex HQ products and community infrastructure.",
+  alternates: { canonical: "/team" },
+  openGraph: { title: "Meet the Cortex HQ Team", description: "The people building and maintaining the Cortex HQ ecosystem.", url: "/team", type: "website" },
+  twitter: { card: "summary", title: "Meet the Cortex HQ Team", description: "The people building and maintaining the Cortex HQ ecosystem." },
 };
 
 export default function TeamPage() {
