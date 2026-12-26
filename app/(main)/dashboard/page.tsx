@@ -12,6 +12,12 @@ const features = [
   { icon: Settings2, title: "Configuration", description: "Adjust product settings through a focused control surface." },
 ];
 
+export const metadata: Metadata = {
+  title: "Dashboard",
+  description: "Access the Cortex HQ control center to manage connected community products and server settings.",
+  alternates: { canonical: "/dashboard" },
+};
+
 export default function DashboardPage() {
   return (
     <Section className="pt-36">
