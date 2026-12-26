@@ -8,13 +8,17 @@ All notable changes to Cortex HQ are documented here.
 - Began the monochrome, Apple-inspired website rebuild.
 - Replaced the homepage hero, navigation, footer, bot directory, about section, and projects section.
 - Removed fabricated bot usage metrics, project statistics, and service uptime claims.
-- Reworked the team directory to use a configurable external API integration point.
+- Reworked the team directory to use a configurable HTTPS API integration point.
+- Replaced the static status dashboard with a clear placeholder until real monitoring is connected.
+- Replaced unverified project cards and repository metrics with a direct organization link.
 
 ### Added
 - Added `/discord` redirect to the official invite: `https://discord.gg/tzejFdV96j`.
 - Added project setup documentation and environment variable reference.
 - Added an archived Cortex ModMail listing with its source repository and single-server limitation.
+- Added a GitHub Actions workflow for TypeScript checks and production builds.
 
 ### Removed
 - Removed the duplicate `next.config.js`; `next.config.ts` is the single Next.js configuration.
 - Removed the static team fallback roster and in-memory team API cache.
+- Removed obsolete Discord invite references from the support experience.
