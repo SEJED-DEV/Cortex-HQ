@@ -17,6 +17,15 @@ const faq = [
   { q: "How do I configure Cortex Bot?", a: "Open the Cortex dashboard and sign in with Discord. Available configuration options depend on the features enabled for your server." },
 ];
 const softwareSchema = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Cortex Bot", applicationCategory: "CommunicationApplication", operatingSystem: "Discord", description, url: "https://cortexhq.net/products/cortex-bot", publisher: { "@id": "https://cortexhq.net/#organization" } };
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://cortexhq.net/" },
+    { "@type": "ListItem", position: 2, name: "Products", item: "https://cortexhq.net/#bots" },
+    { "@type": "ListItem", position: 3, name: "Cortex Bot" },
+  ],
+};
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) };
 
 export const metadata: Metadata = {
@@ -30,8 +39,17 @@ export const metadata: Metadata = {
 export default function CortexBotPage() {
   return (
     <>
-      <JsonLd data={softwareSchema} /><JsonLd data={faqSchema} />
+      <JsonLd data={softwareSchema} /><JsonLd data={faqSchema} /><JsonLd data={breadcrumbSchema} />
       <Section className="pt-36">
+        <nav aria-label="Breadcrumb" className="mb-8 text-xs text-white/40">
+          <ol className="flex flex-wrap items-center gap-2">
+            <li><Link href="/">Home</Link></li>
+            <li aria-hidden="true">/</li>
+            <li><Link href="/#bots">Products</Link></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-white/70">Cortex Bot</li>
+          </ol>
+        </nav>
         <SectionHeader>
           <SectionLabel>Discord bot · CortexHQ</SectionLabel>
           <SectionTitle>Cortex Bot for Discord communities.</SectionTitle>
