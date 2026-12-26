@@ -72,7 +72,21 @@ export async function GET() {
       );
     }
 
-    return NextResponse.json(candidates, {
+    const safeMembers = candidates.map((member) => {
+      let avatar: string | null = null;
+      if (member.avatar) {
+        try {
+          const avatarUrl = new URL(member.avatar);
+          if (avatarUrl.protocol === "https:") avatar = avatarUrl.toString();
+        } catch {
+          avatar = null;
+        }
+      }
+
+      return { ...member, avatar };
+    });
+
+    return NextResponse.json(safeMembers, {
       headers: { "Cache-Control": "no-store" },
     });
   } catch {
