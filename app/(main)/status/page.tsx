@@ -3,6 +3,12 @@ import { Activity, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Section, SectionDescription, SectionLabel, SectionTitle } from "@/app/components/shared/section";
 
+export const metadata: Metadata = {
+  title: "Service Status",
+  description: "Cortex HQ service status and infrastructure monitoring information.",
+  alternates: { canonical: "/status" },
+};
+
 export default function StatusPage() {
   return (
     <Section size="md" className="pt-36">
