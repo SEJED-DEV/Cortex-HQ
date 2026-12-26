@@ -10,6 +10,7 @@ All notable changes to Cortex HQ are documented here.
 - Added Organization and WebSite structured data, a compact Cortex brand mark, and the supplied homepage and error banners.
 - Expanded the XML sitemap to include canonical product and marketing pages, and excluded redirect-only, placeholder, and noindex routes.
 - Added a root error boundary with the supplied CortexHQ error banner.
+- Preserved previously indexed Cortex Bot and QuranBot URLs with permanent redirects to their canonical product pages.
 - Added SEO setup and Search Console submission instructions to the project README.
 
 ### Changed

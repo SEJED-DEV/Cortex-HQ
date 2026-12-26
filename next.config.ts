@@ -42,6 +42,12 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      { source: "/bots/cortex-bot", destination: "/products/cortex-bot", permanent: true },
+      { source: "/bots/quranbot", destination: "/products/quranbot", permanent: true },
+    ];
+  },
   poweredByHeader: false,
   images: {
     remotePatterns: [
