@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Activity, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Section, SectionDescription, SectionLabel, SectionTitle } from "@/app/components/shared/section";
