@@ -10,9 +10,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Page Not Found | CortexHQ",
     description: "The requested page could not be found. Return to CortexHQ.",
-    images: [{ url: "/og/error", width: 1200, height: 630, alt: "CortexHQ error page" }],
+    images: [{ url: "/brand/cortexhq-error-banner.png", width: 1200, height: 630, alt: "CortexHQ error page" }],
   },
-  twitter: { card: "summary_large_image", title: "Page Not Found | CortexHQ", description: "The requested page could not be found.", images: ["/og/error"] },
+  twitter: { card: "summary_large_image", title: "Page Not Found | CortexHQ", description: "The requested page could not be found.", images: ["/brand/cortexhq-error-banner.png"] },
 };
 
 export default function NotFound() {
