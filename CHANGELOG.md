@@ -5,6 +5,7 @@ All notable changes to Cortex HQ are documented here.
 ## Unreleased
 
 ### Changed
+- Fixed the dashboard prerender failure caused by calling Framer Motion client components from a Server Component.
 - Began the monochrome, Apple-inspired website rebuild.
 - Replaced the homepage hero, navigation, footer, bot directory, about section, projects section, dashboard landing page, and not-found page.
 - Removed fabricated bot usage metrics, project statistics, and service uptime claims.
