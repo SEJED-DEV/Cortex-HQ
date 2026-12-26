@@ -1,27 +1,22 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/app/components/ui";
-import { Section, SectionHeader, SectionLabel, SectionTitle, SectionDescription } from "@/app/components/shared/section";
+import { ArrowUpRight } from "lucide-react";
+import { Section, SectionDescription, SectionHeader, SectionLabel, SectionTitle } from "@/app/components/shared/section";
 import { TeamGrid } from "@/app/components/team/team-grid";
 
 export function TeamPreview() {
   return (
     <Section>
       <SectionHeader>
-        <SectionLabel>Team</SectionLabel>
-        <SectionTitle>Meet the Team</SectionTitle>
+        <SectionLabel>People</SectionLabel>
+        <SectionTitle>Built by a team.</SectionTitle>
         <SectionDescription>
-          The people building infrastructure for Discord communities.
+          Meet the people behind the products and infrastructure.
         </SectionDescription>
       </SectionHeader>
-
       <TeamGrid preview />
-
-      <div className="mt-12 text-center">
-        <Link href="/team">
-          <Button variant="secondary" className="group">
-            View full team <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </Button>
+      <div className="mt-10">
+        <Link href="/team" className="inline-flex items-center gap-2 text-sm text-white/65 transition-colors hover:text-white">
+          Meet the full team <ArrowUpRight className="h-4 w-4" />
         </Link>
       </div>
     </Section>
