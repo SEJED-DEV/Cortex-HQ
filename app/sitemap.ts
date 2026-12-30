@@ -10,6 +10,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/products/quranbot", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/team", priority: 0.5, changeFrequency: "monthly" as const },
     { path: "/support", priority: 0.7, changeFrequency: "monthly" as const },
+    { path: "/privacy", priority: 0.3, changeFrequency: "yearly" as const },
+    { path: "/terms", priority: 0.3, changeFrequency: "yearly" as const },
+    { path: "/rules", priority: 0.5, changeFrequency: "yearly" as const },
   ];
   return pages.map((page) => ({
     url: new URL(page.path, siteUrl).toString(),
