@@ -4,6 +4,13 @@ All notable changes to Cortex HQ are documented here.
 
 ## Unreleased
 
+### Fixed
+- Corrected the public team integration to use https://dev.cortexhq.net/api/public/roles and render its public roles and assigned member profiles.
+- Removed the obsolete configurable team API URL that could point production at the wrong host.
+- Removed the duplicate response-security headers from vercel.json so Next.js is the single source for the site's security policy.
+- Removed the obsolete interest-cohort Permissions-Policy feature and allowed the configured Cloudflare Web Analytics script and its collection endpoint.
+- Canonicalized support.cortexhq.net to https://cortexhq.net/support and disabled client-side prefetching for the footer Support link to avoid the failing RSC prefetch.
+
 ### Changed
 - Replaced generic homepage social preview artwork with the supplied CortexHQ main banner.
 - Added the supplied Discord banner at the exact Open Graph image URL used by the Discord landing route.
@@ -42,7 +49,7 @@ All notable changes to Cortex HQ are documented here.
 - Replaced unverified project cards and repository metrics with a direct organization link.
 
 ### Added
-- Added `/discord` redirect to the official invite: `https://discord.gg/tzejFdV96j`.
+- Added `/discord` redirect to the official Cortex HQ Discord server: `https://discord.gg/tzejFdV96j`.
 - Added project setup documentation and environment variable reference.
 - Added Cortex ModMail as a discontinued bot: its service is shut down, while support remains available for the published single-server legacy version.
 - Added a GitHub Actions workflow for TypeScript checks and production builds.
