@@ -2,10 +2,12 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 export function middleware(request: NextRequest) {
-  const { hostname, pathname } = new URL(request.url);
+  const { hostname, search } = new URL(request.url);
 
-  if (hostname.startsWith("support.")) {
-    return NextResponse.rewrite(new URL("/support", request.url));
+  if (hostname === "support.cortexhq.net") {
+    const destination = new URL("/support", "https://cortexhq.net");
+    destination.search = search;
+    return NextResponse.redirect(destination, 308);
   }
 
   return NextResponse.next();
