@@ -10,8 +10,11 @@ All notable changes to Cortex HQ are documented here.
 - Removed the duplicate response-security headers from vercel.json so Next.js is the single source for the site's security policy.
 - Removed the obsolete interest-cohort Permissions-Policy feature and allowed the configured Cloudflare Web Analytics script and its collection endpoint.
 - Canonicalized support.cortexhq.net to https://cortexhq.net/support and disabled client-side prefetching for the footer Support link to avoid the failing RSC prefetch.
+- Distinguished an empty public team directory from a failed roles-service request, and added a Discord applications call-to-action for the empty state.
+- Added versioned favicon references to encourage browsers to refresh the CortexHQ brand icon.
 
 ### Changed
+- Updated the Team page's Open Graph and X/Twitter metadata with explicit canonical URLs, descriptive copy, and a versioned 1200 × 630 social preview.
 - Replaced generic homepage social preview artwork with the supplied CortexHQ main banner.
 - Added the supplied Discord banner at the exact Open Graph image URL used by the Discord landing route.
 - Updated generated page-specific social preview cards to use the official CortexHQ logo.
