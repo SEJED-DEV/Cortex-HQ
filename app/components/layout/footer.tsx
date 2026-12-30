@@ -25,7 +25,13 @@ export function Footer() {
               <h3 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/35">{column.title}</h3>
               <ul className="space-y-3">
                 {column.links.map((link) => (
-                  <li key={link.label}><Link href={link.href} className="text-sm text-white/60 transition-colors hover:text-white">{link.label}</Link></li>
+                  <li key={link.label}>
+                    {link.href === "/support" ? (
+                      <a href={link.href} className="text-sm text-white/60 transition-colors hover:text-white">{link.label}</a>
+                    ) : (
+                      <Link href={link.href} className="text-sm text-white/60 transition-colors hover:text-white">{link.label}</Link>
+                    )}
+                  </li>
                 ))}
               </ul>
             </div>
