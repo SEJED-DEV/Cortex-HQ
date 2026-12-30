@@ -4,7 +4,7 @@ import { TeamGrid } from "@/app/components/team/team-grid";
 
 export const metadata: Metadata = {
   title: "The CortexHQ Team",
-  description: "Meet the people building, maintaining, and supporting CortexHQ products and digital tools for online communities.",
+  description: "Meet the people behind CortexHQ through the public team roles directory.",
   alternates: { canonical: "/team" },
   openGraph: {
     title: "Meet the CortexHQ Team",
@@ -22,7 +22,7 @@ export default function TeamPage() {
         <SectionLabel>People</SectionLabel>
         <SectionTitle>Meet the team.</SectionTitle>
         <SectionDescription>
-          CortexHQ products are built and maintained by people focused on useful software, dependable community tools, and a better experience for Discord communities. Public team profiles appear here when the official directory is available.
+          Meet the people behind CortexHQ, organized by their public team roles. Role details and member profiles are loaded directly from the official CortexHQ directory.
         </SectionDescription>
       </SectionHeader>
       <TeamGrid />
