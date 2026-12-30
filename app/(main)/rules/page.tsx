@@ -3,13 +3,13 @@ import { Section, SectionDescription, SectionHeader, SectionLabel, SectionTitle 
 
 export const metadata: Metadata = {
   title: "Discord Server Rules",
-  description: "Read the community rules for the official CortexHQ Discord server.",
+  description: "Read the community rules and platform requirements for the official CortexHQ Discord server.",
   alternates: { canonical: "/rules" },
   openGraph: {
     type: "website",
     siteName: "CortexHQ",
     title: "CortexHQ Discord Server Rules",
-    description: "The rules that keep the official CortexHQ Discord community respectful, helpful, and welcoming.",
+    description: "The rules and platform requirements for the official CortexHQ Discord community.",
     url: "https://cortexhq.net/rules",
     images: [{ url: "https://cortexhq.net/og/rules", width: 1200, height: 630, alt: "CortexHQ Discord Server Rules" }],
   },
@@ -50,6 +50,24 @@ export default function RulesPage() {
             </div>
           </section>
         ))}
+
+        <section className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-6 sm:p-7">
+          <h2 className="text-base font-semibold text-white">Platform &amp; Legal Requirements</h2>
+          <p className="mt-3 text-sm leading-7 text-white/60">
+            By joining or participating in the CortexHQ Discord community, you agree to follow these community rules, the CortexHQ Terms of Service, and Discord's applicable terms and policies. You are responsible for reading the policies that apply to your use of each platform.
+          </p>
+          <p className="mt-3 text-sm leading-7 text-white/60">
+            Our Privacy Policy explains how CortexHQ handles information. Please read it so you understand how information may be collected, used, and shared when interacting with our website and official community.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm">
+            <a href="/terms" className="text-white underline decoration-white/30 underline-offset-4 transition hover:decoration-white">CortexHQ Terms of Service</a>
+            <a href="/privacy" className="text-white underline decoration-white/30 underline-offset-4 transition hover:decoration-white">CortexHQ Privacy Policy</a>
+            <a href="https://discord.com/terms" target="_blank" rel="noopener noreferrer" className="text-white underline decoration-white/30 underline-offset-4 transition hover:decoration-white">Discord Terms of Service</a>
+            <a href="https://discord.com/guidelines" target="_blank" rel="noopener noreferrer" className="text-white underline decoration-white/30 underline-offset-4 transition hover:decoration-white">Discord Community Guidelines</a>
+            <a href="https://discord.com/privacy" target="_blank" rel="noopener noreferrer" className="text-white underline decoration-white/30 underline-offset-4 transition hover:decoration-white">Discord Privacy Policy</a>
+          </div>
+        </section>
+
         <div className="rounded-2xl border border-white/[0.12] bg-white/[0.04] p-6">
           <p className="text-sm leading-7 text-white/70">
             Breaking these rules may result in a warning, mute, or ban, depending on the situation.
