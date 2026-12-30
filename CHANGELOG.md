@@ -61,3 +61,12 @@ All notable changes to Cortex HQ are documented here.
 - Removed the duplicate `next.config.js`; `next.config.ts` is the single Next.js configuration.
 - Removed the static team fallback roster and in-memory team API cache.
 - Removed obsolete Discord invite references from the support experience.
+
+
+### Added
+- Replaced the dashboard redirects on /privacy and /terms with CortexHQ organization-level policy pages, distinct from individual product policies.
+- Added /rules as a standalone page for the official CortexHQ Discord server rules; it is intentionally not linked from the site footer.
+- Added privacy, terms, and Discord rules pages to the XML sitemap.
+
+### Changed
+- Updated the footer Privacy and Terms links to use the canonical cortexhq.net routes.
