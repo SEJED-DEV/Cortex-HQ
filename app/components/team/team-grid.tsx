@@ -23,6 +23,7 @@ interface TeamRole {
 
 export function TeamGrid({ preview = false }: { preview?: boolean }) {
   const [roles, setRoles] = useState<TeamRole[] | null>(null);
+  const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -34,7 +35,10 @@ export function TeamGrid({ preview = false }: { preview?: boolean }) {
       })
       .then((data) => setRoles(Array.isArray(data) ? data : []))
       .catch(() => {
-        if (!controller.signal.aborted) setRoles([]);
+        if (!controller.signal.aborted) {
+          setUnavailable(true);
+          setRoles([]);
+        }
       });
 
     return () => controller.abort();
@@ -47,9 +51,33 @@ export function TeamGrid({ preview = false }: { preview?: boolean }) {
   if (roles.length === 0) {
     return (
       <div className="rounded-3xl border border-white/[0.09] bg-gradient-to-br from-white/[0.055] to-transparent px-6 py-12 text-center sm:px-10">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] text-white/65"><Users className="h-5 w-5" /></div>
-        <h3 className="mt-5 text-base font-semibold text-white">The team directory is temporarily unavailable.</h3>
-        <p className="mx-auto mt-2 max-w-md text-sm leading-7 text-white/45">Please try again in a little while. Public team roles and their members will appear here when the directory responds.</p>
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] text-white/65">
+          <Users className="h-5 w-5" />
+        </div>
+        {unavailable ? (
+          <>
+            <h3 className="mt-5 text-base font-semibold text-white">The team directory is temporarily unavailable.</h3>
+            <p className="mx-auto mt-2 max-w-md text-sm leading-7 text-white/45">
+              We could not load the public roles right now. Please try again later or reach us on Discord.
+            </p>
+          </>
+        ) : (
+          <>
+            <h3 className="mt-5 text-base font-semibold text-white">We’re open for applications.</h3>
+            <p className="mx-auto mt-2 max-w-md text-sm leading-7 text-white/45">
+              Want to help build CortexHQ? We’re always glad to meet people who care about useful tools and great communities.
+              Join our Discord to learn about opportunities and how to apply.
+            </p>
+          </>
+        )}
+        <a
+          href="https://cortexhq.net/discord"
+          target="_blank"
+          rel="noreferrer"
+          className="mt-6 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.07] px-5 py-2.5 text-sm font-medium text-white transition hover:border-white/30 hover:bg-white/[0.12]"
+        >
+          Join the CortexHQ Discord
+        </a>
       </div>
     );
   }
