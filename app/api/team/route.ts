@@ -2,96 +2,103 @@ import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
-interface PublicTeamMember {
-  id: string;
+const PUBLIC_ROLES_API_URL = "https://dev.cortexhq.net/api/public/roles";
+
+interface PublicRoleMember {
+  discordId: string;
+  username: string | null;
+  displayName: string | null;
+  avatarUrl: string | null;
+}
+
+interface PublicRole {
+  key: string;
   name: string;
-  role: string;
-  avatar?: string | null;
-  department?: string | null;
+  description: string;
+  color: string;
+  icon: string;
+  position: number;
+  members: PublicRoleMember[];
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function isPublicTeamMember(value: unknown): value is PublicTeamMember {
-  if (!isRecord(value)) return false;
-
+function isPublicRoleMember(value: unknown): value is PublicRoleMember {
   return (
-    typeof value.id === "string" &&
+    isRecord(value) &&
+    typeof value.discordId === "string" &&
+    (value.username === null || typeof value.username === "string") &&
+    (value.displayName === null || typeof value.displayName === "string") &&
+    (value.avatarUrl === null || typeof value.avatarUrl === "string")
+  );
+}
+
+function isPublicRole(value: unknown): value is PublicRole {
+  return (
+    isRecord(value) &&
+    typeof value.key === "string" &&
     typeof value.name === "string" &&
-    typeof value.role === "string" &&
-    (value.avatar === undefined || value.avatar === null || typeof value.avatar === "string") &&
-    (value.department === undefined || value.department === null || typeof value.department === "string")
+    typeof value.description === "string" &&
+    typeof value.color === "string" &&
+    /^#[0-9a-fA-F]{6}$/.test(value.color) &&
+    typeof value.icon === "string" &&
+    typeof value.position === "number" &&
+    Array.isArray(value.members) &&
+    value.members.every(isPublicRoleMember)
   );
 }
 
 export async function GET() {
-  const endpoint = process.env.CORTEX_TEAM_API_URL;
-
-  if (!endpoint) {
-    return NextResponse.json(
-      { error: "The team data source has not been configured yet." },
-      { status: 503, headers: { "Cache-Control": "no-store" } },
-    );
-  }
-
   try {
-    const url = new URL(endpoint);
-    if (url.protocol !== "https:") {
-      return NextResponse.json(
-        { error: "The team data source must use HTTPS." },
-        { status: 500, headers: { "Cache-Control": "no-store" } },
-      );
-    }
-
-    const response = await fetch(url, {
+    const response = await fetch(PUBLIC_ROLES_API_URL, {
       cache: "no-store",
       headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(10000),
     });
 
     if (!response.ok) {
       return NextResponse.json(
-        { error: "The team data source is temporarily unavailable." },
+        { error: "The public roles service is temporarily unavailable." },
         { status: 502, headers: { "Cache-Control": "no-store" } },
       );
     }
 
     const payload: unknown = await response.json();
-    const candidates = Array.isArray(payload)
-      ? payload
-      : isRecord(payload) && Array.isArray(payload.members)
-        ? payload.members
-        : null;
+    const roles = isRecord(payload) ? payload.roles : null;
 
-    if (!candidates || !candidates.every(isPublicTeamMember)) {
+    if (!Array.isArray(roles) || !roles.every(isPublicRole)) {
       return NextResponse.json(
-        { error: "The team data source returned an unsupported response." },
+        { error: "The public roles service returned an unsupported response." },
         { status: 502, headers: { "Cache-Control": "no-store" } },
       );
     }
 
-    const safeMembers = candidates.map((member) => {
-      let avatar: string | null = null;
-      if (member.avatar) {
-        try {
-          const avatarUrl = new URL(member.avatar);
-          if (avatarUrl.protocol === "https:") avatar = avatarUrl.toString();
-        } catch {
-          avatar = null;
+    const safeRoles = roles.map((role) => ({
+      ...role,
+      members: role.members.map((member) => {
+        let avatarUrl: string | null = null;
+
+        if (member.avatarUrl) {
+          try {
+            const avatar = new URL(member.avatarUrl);
+            if (avatar.protocol === "https:") avatarUrl = avatar.toString();
+          } catch {
+            avatarUrl = null;
+          }
         }
-      }
 
-      return { ...member, avatar };
-    });
+        return { ...member, avatarUrl };
+      }),
+    }));
 
-    return NextResponse.json(safeMembers, {
+    return NextResponse.json(safeRoles, {
       headers: { "Cache-Control": "no-store" },
     });
   } catch {
     return NextResponse.json(
-      { error: "The team data source could not be reached." },
+      { error: "The public roles service could not be reached." },
       { status: 502, headers: { "Cache-Control": "no-store" } },
     );
   }
