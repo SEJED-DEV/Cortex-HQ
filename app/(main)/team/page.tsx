@@ -3,16 +3,25 @@ import { Section, SectionHeader, SectionLabel, SectionTitle, SectionDescription 
 import { TeamGrid } from "@/app/components/team/team-grid";
 
 export const metadata: Metadata = {
-  title: "The CortexHQ Team",
-  description: "Meet the people behind CortexHQ through the public team roles directory.",
+  title: "CortexHQ Team & Applications",
+  description: "Meet the people behind CortexHQ, explore our public team roles, and find out how to apply to join the community.",
   alternates: { canonical: "/team" },
   openGraph: {
-    title: "Meet the CortexHQ Team",
-    description: "The people behind CortexHQ products and community infrastructure.",
-    url: "/team",
-    images: [{ url: "/og/team", width: 1200, height: 630, alt: "The CortexHQ team" }],
+    type: "website",
+    siteName: "CortexHQ",
+    locale: "en_US",
+    title: "Join the CortexHQ Team",
+    description: "Explore the people and roles behind CortexHQ. Interested in contributing? Applications and opportunities are shared through our Discord community.",
+    url: "https://cortexhq.net/team",
+    images: [{ url: "https://cortexhq.net/og/team?v=2", width: 1200, height: 630, alt: "Join the CortexHQ team" }],
   },
-  twitter: { card: "summary_large_image", title: "The CortexHQ Team", description: "Meet the people behind CortexHQ.", images: ["/og/team"] },
+  twitter: {
+    card: "summary_large_image",
+    title: "Join the CortexHQ Team",
+    description: "Meet the people behind CortexHQ and discover how to get involved.",
+    images: ["https://cortexhq.net/og/team?v=2"],
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function TeamPage() {
