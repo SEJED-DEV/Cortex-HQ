@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     images: [{ url: "/brand/cortexhq-main-banner.png", width: 1600, height: 800, alt: "CortexHQ — build, connect, innovate" }],
   },
   twitter: { card: "summary_large_image", title: "CortexHQ | Discord Bots & Community Tools", description: siteDescription, images: ["/brand/cortexhq-main-banner.png"] },
-  icons: { icon: "/assets/cortex-logo.png", shortcut: "/assets/cortex-logo.png", apple: "/assets/cortex-logo.png" },
+  icons: { icon: "/favicon.ico", shortcut: "/favicon.ico", apple: "/assets/cortex-logo.png" },
 };
 
 const organization = {
