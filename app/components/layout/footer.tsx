@@ -4,7 +4,7 @@ import { Container } from "@/app/components/ui";
 
 const columns = [
   { title: "Explore", links: [{ label: "Home", href: "/" }, { label: "Bots", href: "/#bots" }, { label: "Projects", href: "/#services" }, { label: "Team", href: "/team" }] },
-  { title: "Resources", links: [{ label: "Support", href: "/support" }, { label: "Privacy", href: "https://dashboard.cortexhq.net/privacy" }, { label: "Terms", href: "https://dashboard.cortexhq.net/terms" }] },
+  { title: "Resources", links: [{ label: "Support", href: "/support" }, { label: "Privacy", href: "/privacy" }, { label: "Terms", href: "/terms" }] },
   { title: "Connect", links: [{ label: "Discord", href: "/discord" }, { label: "GitHub", href: "https://github.com/SEJED-DEV" }, { label: "Dashboard", href: "https://dashboard.cortexhq.net" }] },
 ];
 
