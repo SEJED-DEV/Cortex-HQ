@@ -4,8 +4,8 @@ import { Container } from "@/app/components/ui";
 
 const columns = [
   { title: "Explore", links: [{ label: "Home", href: "/" }, { label: "Bots", href: "/#bots" }, { label: "Projects", href: "/#services" }, { label: "Team", href: "/team" }] },
-  { title: "Resources", links: [{ label: "Support", href: "/support" }, { label: "Privacy", href: "/privacy" }, { label: "Terms", href: "/terms" }] },
-  { title: "Connect", links: [{ label: "Discord", href: "/discord" }, { label: "GitHub", href: "https://github.com/SEJED-DEV" }, { label: "Dashboard", href: "https://dashboard.cortexhq.net" }] },
+  { title: "Resources", links: [{ label: "Support", href: "/discord" }, { label: "Privacy", href: "/privacy" }, { label: "Terms", href: "/terms" }] },
+  { title: "Connect", links: [{ label: "Discord", href: "/discord" }, { label: "GitHub", href: "https://github.com/SEJED-DEV" }] },
 ];
 
 export function Footer() {
@@ -26,11 +26,7 @@ export function Footer() {
               <ul className="space-y-3">
                 {column.links.map((link) => (
                   <li key={link.label}>
-                    {link.href === "/support" ? (
-                      <a href={link.href} className="text-sm text-white/60 transition-colors hover:text-white">{link.label}</a>
-                    ) : (
-                      <Link href={link.href} className="text-sm text-white/60 transition-colors hover:text-white">{link.label}</Link>
-                    )}
+                    <Link href={link.href} className="text-sm text-white/60 transition-colors hover:text-white">{link.label}</Link>
                   </li>
                 ))}
               </ul>
