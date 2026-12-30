@@ -28,23 +28,11 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Environment
 
-| Variable | Required | Description |
-| --- | --- | --- |
-| `CORTEX_TEAM_API_URL` | No | HTTPS endpoint returning the public team directory. Leave unset until the official endpoint is provided. |
+The public team directory uses the fixed official API endpoint:
 
-The team endpoint may return either an array of members or an object containing a `members` array. Each member should contain:
+`https://dev.cortexhq.net/api/public/roles`
 
-```json
-{
-  "id": "unique-id",
-  "name": "Display name",
-  "role": "Public role",
-  "avatar": "https://example.com/avatar.png",
-  "department": "Development"
-}
-```
-
-Only `id`, `name`, and `role` are required. The website proxies this source through `/api/team`; no team data is hardcoded or cached in process memory.
+The endpoint returns a `roles` array. Each public role includes its key, name, description, color, icon, position, and assigned public member profiles. The website proxies this endpoint through `/api/team`, validates the response, and only permits HTTPS avatar URLs. No API URL environment variable or in-memory team data is required.
 
 ## Useful commands
 
@@ -59,8 +47,9 @@ npm run check
 
 - `/` — homepage and ecosystem overview
 - `/discord` — redirect to the official Cortex HQ Discord server
-- `/team` — team directory
-- `/api/team` — server-side team data integration
+- `/team` — public roles and team directory
+- `/api/team` — server-side proxy for the public roles API
+- `/support` — support and community information
 - `/status` — service status integration placeholder
 
 ## Project notes
