@@ -70,3 +70,7 @@ All notable changes to Cortex HQ are documented here.
 
 ### Changed
 - Updated the footer Privacy and Terms links to use the canonical cortexhq.net routes.
+
+### Changed
+- Expanded the Discord rules page with direct links to the CortexHQ Terms of Service and Privacy Policy, plus Discord's Terms of Service, Community Guidelines, and Privacy Policy.
+- Clarified that community participation requires following the applicable CortexHQ and Discord rules and policies.
