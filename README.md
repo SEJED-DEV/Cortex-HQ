@@ -5,7 +5,7 @@ The official public website for the **CortexHQ ecosystem**.
 CortexHQ brings together tools for Discord communities, including **Cortex Bot** for moderation and community management, **QuranBot** for Quran listening and reminders, and supporting resources for the community.
 
 - **Website:** https://cortexhq.net
-- **Discord community:** https://discord.gg/tzejFdV96j
+- **Discord community:** https://cortexhq.net/discord
 - **Organization:** https://github.com/SEJED-DEV
 
 ## About this repository
