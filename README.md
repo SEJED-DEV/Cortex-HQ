@@ -47,32 +47,6 @@ node --version
 npm --version
 ```
 
-## Getting started
-
-Clone the repository and install its dependencies:
-
-```bash
-git clone https://github.com/SEJED-DEV/Cortex-HQ.git
-cd Cortex-HQ
-npm install
-```
-
-Create your local environment file:
-
-```bash
-cp .env.example .env.local
-```
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-> On Windows PowerShell, use `Copy-Item .env.example .env.local` instead of `cp`.
-
 ## Available scripts
 
 | Command | Description |
